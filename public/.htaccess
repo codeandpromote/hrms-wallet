@@ -1,0 +1,29 @@
+# --- Front controller routing ---
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # If the request is for an existing file or directory, serve it directly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else → index.php
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# --- Disable directory listing ---
+Options -Indexes
+
+# --- Block access to dotfiles ---
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# --- Security headers ---
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>

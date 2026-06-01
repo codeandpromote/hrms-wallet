@@ -1,0 +1,6 @@
+.env
+storage/logs/*
+!storage/logs/.gitkeep
+public/assets/uploads/avatars/*
+!public/assets/uploads/avatars/.gitkeep
+.DS_Store

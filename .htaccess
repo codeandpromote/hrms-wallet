@@ -1,0 +1,12 @@
+# Project root .htaccess. If Hostinger forces the document root to be the
+# project root (instead of /public), this redirects all traffic into /public.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Belt and suspenders: deny access to app/, config/, storage/, database/
+<DirectoryMatch "^.*/(app|config|storage|database)/.*$">
+    Require all denied
+</DirectoryMatch>
